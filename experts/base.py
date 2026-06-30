@@ -51,3 +51,21 @@ def text_of(resp) -> str:
     return "".join(
         b.text for b in resp.content if getattr(b, "type", "") == "text"
     )
+
+
+def ask_card(client, system: str, user: str, max_tokens: int = 700) -> dict:
+    """Call the model and parse a 4-key card JSON out of the reply.
+
+    Returns the raw parsed dict (caller stamps the authoritative source).
+    """
+    import config
+
+    if client is None:
+        client = config.get_client()
+    resp = client.messages.create(
+        model=config.MODEL,
+        max_tokens=max_tokens,
+        system=system,
+        messages=[{"role": "user", "content": user}],
+    )
+    return extract_json(text_of(resp))
