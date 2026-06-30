@@ -1,0 +1,12 @@
+[
+  {"speaker": "Eaton - Ross (Chief Data & AI)", "text": "Thanks everyone for making time. Let's keep this tight, I've got a hard stop at the half hour."},
+  {"speaker": "HCL - CP", "text": "Appreciate it Ross. We wanted to walk through where the IIoT pilot stands and get your read on the next zone."},
+  {"speaker": "Eaton - Ross", "text": "Good. Before that — my team keeps asking how our predictive-maintenance approach actually compares to what Schneider and ABB are putting in front of the same plants. I don't have a crisp answer and it comes up in every steering call."},
+  {"speaker": "HCL - CP", "text": "That's fair, it's a common question."},
+  {"speaker": "Eaton - Reliability lead", "text": "And specifically on the medium-voltage switchgear line — the sensor retrofit, are we even compliant with the relevant IEC standards for partial discharge monitoring, or are we creating an audit problem for ourselves?"},
+  {"speaker": "HCL - CP", "text": "Right, the standards piece."},
+  {"speaker": "Eaton - Ross", "text": "Here's my real blocker though. When I take this to finance, 'we built an AI pilot' doesn't move them. They want to know why this gets us to outcomes faster than just adding headcount. I can't tell that story yet and it's killing momentum."},
+  {"speaker": "HCL - CP", "text": "Understood. Let me make sure we capture that."},
+  {"speaker": "Eaton - Reliability lead", "text": "One more — once we prove the one line, how fast can this go across the other plants? That's what the plant managers will ask."},
+  {"speaker": "Eaton - Ross", "text": "Okay, that's my half hour. Send me something I can actually forward to finance."}
+]
