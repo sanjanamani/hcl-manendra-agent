@@ -64,12 +64,19 @@ def run_expert(expert_name: str, detection: dict, grounding: bool, client) -> di
 
 
 def decide_status(expert_name: str, card: dict) -> str:
-    """A gap is closed in-room when a planned expert produced a grounded card.
-    Dynamically-spawned (unplanned-domain) experts and any ungrounded card are
-    flagged for follow-up."""
+    """A gap is closed in-room when a planned expert produced a card backed by a
+    real ground (a live Tavily URL, an eaton_docs/ filename, or — for the
+    reasoning-only tco_value expert — its outcomes framework).
+
+    Flagged for follow-up when: there's no source; the expert was a
+    dynamically-spawned one for an unplanned domain; or grounding fell back to
+    the model alone (source prefixed 'model:') so it couldn't be verified live.
+    """
     if not has_source(card):
         return "follow_up"
     if expert_name not in PLANNED_EXPERTS:
+        return "follow_up"
+    if card["source"].startswith("model:"):
         return "follow_up"
     return "closed_live"
 
