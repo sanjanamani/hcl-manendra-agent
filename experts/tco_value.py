@@ -39,7 +39,7 @@ def _scrub(text: str) -> str:
     return _DOLLAR.sub("[value]", text or "")
 
 
-def run(question: str, grounding: bool = True, client=None) -> dict:
+def run(question: str, grounding: bool = True, client=None, domain=None) -> dict:
     # This expert reasons rather than grounding externally; the source is the
     # reasoning framework, stated transparently. (grounding toggle is a no-op.)
     user = (

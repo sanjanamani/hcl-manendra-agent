@@ -28,7 +28,7 @@ Return STRICT JSON with exactly these keys:
 No preamble, no markdown, JSON only."""
 
 
-def run(question: str, grounding: bool = True, client=None) -> dict:
+def run(question: str, grounding: bool = True, client=None, domain=None) -> dict:
     results = []
     if grounding:
         query = (

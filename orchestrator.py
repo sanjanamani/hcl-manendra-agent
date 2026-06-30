@@ -48,9 +48,10 @@ def run_expert(expert_name: str, detection: dict, grounding: bool, client) -> di
     not implemented yet (lets the orchestrator stay runnable phase by phase).
     """
     question = detection.get("question", "")
+    domain = detection.get("domain", "")
     try:
         module = __import__(f"experts.{expert_name}", fromlist=["run"])
-        card = module.run(question, grounding=grounding, client=client)
+        card = module.run(question, grounding=grounding, client=client, domain=domain)
         return normalize_card(card, card.get("source", ""))
     except (ImportError, AttributeError):
         return normalize_card(

@@ -27,7 +27,7 @@ Return STRICT JSON with exactly these keys:
 No preamble, no markdown, JSON only."""
 
 
-def run(question: str, grounding: bool = True, client=None) -> dict:
+def run(question: str, grounding: bool = True, client=None, domain=None) -> dict:
     hits = docs_rag.retrieve(question, k=3) if grounding else []
 
     if hits:
